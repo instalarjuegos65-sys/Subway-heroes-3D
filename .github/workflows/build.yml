@@ -25,10 +25,9 @@ jobs:
           sed -i '0,/<activity/s//<activity android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
           R=android/app/src/main/res
           rm -rf $R/mipmap-anydpi-v26
-          for p in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            d=${p%%:*}; s=${p##*:}
-            convert icon-512.png -resize ${s}x${s} $R/mipmap-$d/ic_launcher.png
-            cp $R/mipmap-$d/ic_launcher.png $R/mipmap-$d/ic_launcher_round.png
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            cp icon-192.png $R/mipmap-$d/ic_launcher.png
+            cp icon-192.png $R/mipmap-$d/ic_launcher_round.png
           done
       - name: Compilar
         run: |
